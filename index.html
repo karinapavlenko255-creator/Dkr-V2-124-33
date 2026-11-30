@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Директорська контрольна робота • Варіант 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .monitor-dot {
+            animation: pulse-dot 1.8s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Верхня панель контролю -->
+    <header class="bg-slate-900/95 border-b border-slate-800 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-indigo-600/25">
+                    В-2
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-white leading-tight">
+                        Директорська контрольна робота (І семестр)
+                    </h1>
+                    <p class="text-xs text-slate-400">Предмет: Основи галузевої економіки та підприємництва • Варіант №2</p>
+                </div>
+            </div>
+
+            <!-- Індикатори таймера та античіту -->
+            <div id="header-monitor" class="hidden flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-mono">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="text-slate-400">Час:</span>
+                    <span id="timer-display" class="font-bold text-white text-sm">45:00</span>
+                </div>
+
+                <div id="violation-badge" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 monitor-dot" id="monitor-dot"></span>
+                    <span class="text-slate-300">Порушень:</span>
+                    <span id="header-violations-count" class="font-bold text-white">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основна робоча зона -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-4xl">
+
+            <!-- ЕКРАН 1: Інструкція, критерії оцінювання та реєстрація -->
+            <section id="screen-intro" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 fade-in space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold mb-2">
+                            ПІДСУМКОВИЙ СЕМЕСТРОВИЙ КОНТРОЛЬ • ВАРІАНТ 2
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+                            Інструкція та критерії оцінювання роботи
+                        </h2>
+                    </div>
+                    <div class="text-right text-xs text-slate-400 space-y-0.5">
+                        <p>Тривалість: <strong class="text-white">45 хвилин</strong></p>
+                        <p>Шкала оцінювання: <strong class="text-white">12 балів</strong></p>
+                    </div>
+                </div>
+
+                <!-- Блок правил академічної доброчесності -->
+                <div class="bg-amber-950/35 border border-amber-500/40 rounded-xl p-4 sm:p-5 space-y-2.5">
+                    <h3 class="text-amber-400 font-bold text-sm sm:text-base flex items-center gap-2">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <span>ОБОВ'ЯЗКОВІ ВИМОГИ АКАДЕМІЧНОЇ ДОБРОЧЕСНОСТІ</span>
+                    </h3>
+                    <ul class="text-xs sm:text-sm text-amber-100/90 space-y-1.5 list-disc pl-5 leading-relaxed">
+                        <li><strong>Самостійність виконання:</strong> робота не містить готових варіантів відповіді — усі відповіді, терміни, обґрунтування та розрахунки вводяться власноруч.</li>
+                        <li><strong>Заборона копіювання та вставки:</strong> копіювання тексту завдань та вставка тексту з буфера обміну (Ctrl+V / контекстне меню) заблоковані.</li>
+                        <li><strong>Контроль вкладок та вікна:</strong> під час виконання заборонено залишати сторінку роботи, перемикатися між вкладками, згортати браузер або відкривати сторонні програми. <strong>Кожен вихід/згортання автоматично фіксується у протоколі та знижує оцінку на 1 бал.</strong></li>
+                        <li><strong>Послідовний рух:</strong> перехід до наступного завдання можливий лише після повного заповнення поточного. Повернутися назад неможливо.</li>
+                    </ul>
+                </div>
+
+                <!-- Окремий блок: Критерії оцінювання відповідно до вимог МОН та ДСЯО -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-bold text-indigo-300">
+                            Критерії оцінювання навчальних досягнень (12-бальна шкала)
+                        </h3>
+                        <button type="button" id="toggle-criteria-btn" class="text-xs text-slate-400 hover:text-white underline">
+                            Згорнути / Розгорнути
+                        </button>
+                    </div>
+                    <div id="criteria-content" class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-400">
+                                    <th class="py-2 pr-3">Рівень роботи</th>
+                                    <th class="py-2 pr-3">Зміст завдань у Варіанті 2</th>
+                                    <th class="py-2 pr-3 text-center">Макс. бал</th>
+                                    <th class="py-2">Критерії зарахування балів</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                                <tr>
+                                    <td class="py-2.5 pr-3 font-semibold text-slate-200">І. Початковий<br><span class="text-xs font-normal text-slate-400">(1–3 бали)</span></td>
+                                    <td class="py-2.5 pr-3">3 відкриті тестові завдання без варіантів вибору (№1–3)</td>
+                                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-400">3 б. (по 1 б.)</td>
+                                    <td class="py-2.5 text-xs">1 бал — точне визначення терміна/показника; 0,5 бала — частково правильна відповідь із неточністю; 0 балів — відповідь відсутня або помилкова.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-3 font-semibold text-slate-200">ІІ. Середній<br><span class="text-xs font-normal text-slate-400">(4–6 балів)</span></td>
+                                    <td class="py-2.5 pr-3">2 комплексні завдання на встановлення відповідності (№4–5, по 4 пари)</td>
+                                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-400">3 б. (по 1,5 б.)</td>
+                                    <td class="py-2.5 text-xs">По 0,375 бала за кожну правильно встановлену логічну пару між економічними процесами, організаційними формами або первинними документами.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-3 font-semibold text-slate-200">ІІІ. Достатній<br><span class="text-xs font-normal text-slate-400">(7–9 балів)</span></td>
+                                    <td class="py-2.5 pr-3">2 аналітичні запитання з розгорнутою відповіддю (№6–7)</td>
+                                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-400">3 б. (по 1,5 б.)</td>
+                                    <td class="py-2.5 text-xs">1,5 бала — повна, логічно структурована відповідь із використанням фахової термінології та аргументацією; 0,5–1 бал — фрагментарне пояснення без висновків.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-3 font-semibold text-slate-200">IV. Високий<br><span class="text-xs font-normal text-slate-400">(10–12 балів)</span></td>
+                                    <td class="py-2.5 pr-3">2 практично-розрахункові кейси за матеріалами практичних робіт (№8–9)</td>
+                                    <td class="py-2.5 pr-3 text-center font-bold text-indigo-400">3 б. (по 1,5 б.)</td>
+                                    <td class="py-2.5 text-xs">1,5 бала — правильний хід обчислень, коректне заповнення даних подорожнього листа / книги обліку доходів і витрат та точні висновки; 0,5–1 бал — частковий розрахунок.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Форма обов'язкової реєстрації студента -->
+                <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-4 sm:p-5 space-y-4">
+                    <h3 class="text-sm sm:text-base font-bold text-white">Реєстрація учасника контрольної роботи</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="reg-pib" class="block text-xs font-semibold text-slate-300 mb-1">
+                                Прізвище, Ім'я, По батькові (повністю) <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="reg-pib" placeholder="Мельник Олена Василівна"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="reg-group" class="block text-xs font-semibold text-slate-300 mb-1">
+                                Назва / номер групи <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="reg-group" placeholder="Наприклад: Т-21 / група 14"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <p id="reg-error" class="hidden text-xs text-rose-400 font-medium">
+                        Заповніть коректно ПІБ (три слова кирилицею) та вкажіть групу / номер групи.
+                    </p>
+
+                    <label class="flex items-start gap-3 cursor-pointer p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <input type="checkbox" id="reg-agree" class="mt-0.5 w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-600">
+                        <span class="text-xs text-slate-300 leading-relaxed">
+                            Підтверджую ознайомлення з інструкцією та критеріями оцінювання. Усвідомлюю, що вихід зі сторінки, згортання вікна або спроба вставки тексту фіксуються та знижують підсумкову оцінку.
+                        </span>
+                    </label>
+                    <p id="agree-error" class="hidden text-xs text-rose-400 font-medium">
+                        Необхідно підтвердити згоду з правилами академічної доброчесності.
+                    </p>
+
+                    <button type="button" id="btn-start"
+                        class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                        <span>Розпочати виконання Варіанту №2 (45 хв)</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ЕКРАН 2: Виконання завдань -->
+            <section id="screen-work" class="hidden bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+                    <div>
+                        <span id="student-info-bar" class="text-xs sm:text-sm font-bold text-indigo-300"></span>
+                        <span class="block text-xs text-slate-400">Варіант №2 • Вставка тексту заблокована</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">Завдання</span>
+                        <span class="text-sm font-extrabold text-white"><span id="task-num">1</span> з <span id="task-total">9</span></span>
+                    </div>
+                </div>
+
+                <!-- Прогрес-бар -->
+                <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-6">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 11%;"></div>
+                </div>
+
+                <!-- Бейдж рівня завдання -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="task-level-badge" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                        І рівень • Початковий
+                    </span>
+                    <span id="task-points-badge" class="text-xs font-semibold text-slate-400">
+                        Максимально: 1 бал
+                    </span>
+                </div>
+
+                <!-- Умова завдання -->
+                <div id="task-prompt" class="text-sm sm:text-base text-white font-medium leading-relaxed mb-5 bg-slate-950/60 border border-slate-800/90 p-4 rounded-xl">
+                </div>
+
+                <!-- Контейнер для поля відповіді -->
+                <div id="task-input-area" class="mb-6">
+                </div>
+
+                <!-- Попередження -->
+                <div id="task-warning" class="hidden mb-4 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs sm:text-sm">
+                </div>
+
+                <!-- Кнопка переходу -->
+                <div class="flex justify-end">
+                    <button type="button" id="btn-next-task"
+                        class="w-full sm:w-auto py-3 px-7 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                        <span id="btn-next-label">Зберегти та перейти до наступного завдання</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ЕКРАН 3: Підсумковий протокол та відповіді студента -->
+            <section id="screen-result" class="hidden bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 fade-in space-y-6">
+                <div class="text-center border-b border-slate-800 pb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-2">
+                        РОБОТУ ЗАВЕРШЕНО ТА ЗАФІКСОВАНО
+                    </span>
+                    <h2 class="text-2xl font-extrabold text-white">Протокол директорської контрольної роботи (Варіант 2)</h2>
+                    <p id="res-student" class="text-indigo-300 font-semibold text-sm sm:text-base mt-1"></p>
+                    <p id="res-meta" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <!-- Блок балів -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+                        <span class="text-xs text-slate-400 block">Автоперевірка (І–ІІ рівні)</span>
+                        <span id="res-auto-score" class="text-xl font-extrabold text-emerald-400 mt-1 block">0 / 6 б.</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+                        <span class="text-xs text-slate-400 block">ІІІ–IV рівні (на перевірку)</span>
+                        <span class="text-xl font-extrabold text-purple-400 mt-1 block">до 6 б.</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+                        <span class="text-xs text-slate-400 block">Штраф за порушення</span>
+                        <span id="res-penalty" class="text-xl font-extrabold text-rose-400 mt-1 block">-0 б.</span>
+                    </div>
+                    <div class="bg-indigo-950/50 border border-indigo-500/50 rounded-xl p-4 text-center">
+                        <span class="text-xs text-indigo-300 font-bold block">Попередній бал</span>
+                        <span id="res-prelim-score" class="text-2xl font-black text-white mt-0.5 block">0 / 12</span>
+                    </div>
+                </div>
+
+                <!-- Журнал порушень -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-200">Журнал моніторингу академічної доброчесності</h3>
+                        <span id="res-viol-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <div id="res-viol-list" class="text-xs text-slate-300 space-y-1.5 max-h-36 overflow-y-auto"></div>
+                </div>
+
+                <!-- Бланк відповідей студента та еталонні ключі для викладача -->
+                <div>
+                    <button type="button" id="btn-toggle-answers"
+                        class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition">
+                        Переглянути відповіді студента та еталонні ключі для перевірки (І–IV рівні)
+                    </button>
+                    <div id="answers-review-list" class="hidden mt-4 space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Кнопка копіювання протоколу -->
+                <button type="button" id="btn-copy-protocol"
+                    class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition">
+                    <span id="copy-label">Скопіювати повний протокол роботи для здачі викладачу</span>
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Модальне вікно фіксації порушення -->
+    <div id="violation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-rose-500 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl fade-in">
+            <div class="w-14 h-14 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">ПОРУШЕННЯ АКАДЕМІЧНОЇ ДОБРОЧЕСНОСТІ!</h3>
+            <p id="modal-reason" class="text-xs sm:text-sm text-rose-200 mb-3"></p>
+            <div class="bg-rose-950/60 border border-rose-500/30 rounded-xl p-3 mb-4 text-xs text-slate-200">
+                <p>Подію занесено до протоколу директорської контрольної роботи.</p>
+                <p class="font-bold text-rose-400 mt-1">Штраф: -1 бал. Зафіксовано порушень: <span id="modal-count">1</span>.</p>
+            </div>
+            <button type="button" id="btn-close-modal"
+                class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">
+                Повернутися до виконання роботи
+            </button>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 text-xs text-slate-500 border-t border-slate-900">
+        Директорська контрольна робота • Варіант 2 • Захист академічної доброчесності активний
+    </footer>
+
+    <script>
+        // Банк завдань ВАРІАНТУ №2 (усі 14 тем конспектів, повністю відмінний від Варіанту 1)
+        const VARIANT_2_TASKS = [
+            // І РІВЕНЬ: Відкриті тести без варіантів відповіді (3 завдання по 1 балу = 3 бали)
+            {
+                id: 1,
+                level: "І рівень • Початковий (Відкритий тест)",
+                points: 1,
+                type: "short_text",
+                prompt: "1. Запишіть точний економічний термін: поступове перенесення вартості основних засобів (тракторів, комбайнів, вантажівок, обладнання) на витрати виробництва з метою накопичення коштів на їх подальше оновлення називається:",
+                placeholder: "Введіть один термін...",
+                keywords: ["амортизація", "амортизаційні відрахування"],
+                referenceAnswer: "Амортизація (амортизаційні відрахування)."
+            },
+            {
+                id: 2,
+                level: "І рівень • Початковий (Відкритий тест)",
+                points: 1,
+                type: "short_text",
+                prompt: "2. Вкажіть назву сфери агропромислового комплексу (АПК), яка охоплює харчову промисловість, зберігання, логістику, оптову та роздрібну торгівлю, додає кінцеву вартість продукції та становить 25–30% структури АПК:",
+                placeholder: "Введіть назву сфери АПК...",
+                keywords: ["третя сфера", "третя", "3 сфера", "ііі сфера"],
+                referenceAnswer: "Третя сфера АПК (переробка, зберігання та реалізація продукції)."
+            },
+            {
+                id: 3,
+                level: "І рівень • Початковий (Відкритий тест)",
+                points: 1,
+                type: "short_text",
+                prompt: "3. Як називається ключовий, стратегічно розроблений письмовий документ («живий документ»), який слугує дорожньою картою для нового або діючого бізнес-проєкту та є обов'язковою умовою для участі в державних грантових програмах на кшталт «єРобота»?",
+                placeholder: "Введіть назву документа...",
+                keywords: ["бізнес-план", "бізнес план"],
+                referenceAnswer: "Бізнес-план."
+            },
+
+            // ІІ РІВЕНЬ: Встановлення відповідності (2 завдання по 1.5 бала = 3 бали)
+            {
+                id: 4,
+                level: "ІІ рівень • Середній (Встановлення відповідності)",
+                points: 1.5,
+                type: "matching",
+                prompt: "4. Встановіть відповідність між основними економічними процесами та їхніми проявами в діяльності сільськогосподарського підприємства:",
+                leftItems: [
+                    { id: "A", text: "А. Виробництво" },
+                    { id: "B", text: "Б. Розподіл" },
+                    { id: "C", text: "В. Обмін" },
+                    { id: "D", text: "Г. Споживання" }
+                ],
+                rightOptions: [
+                    { value: "1", text: "1. Продаж зібраного зерна кукурудзи на біржі або переробному комбінату" },
+                    { value: "2", text: "2. Використання трактористом заробітної плати для придбання продуктів харчування та одягу" },
+                    { value: "3", text: "3. Обробіток ґрунту, сівба та вирощування сільськогосподарських культур за допомогою техніки" },
+                    { value: "4", text: "4. Спрямування отриманого прибутку на виплату зарплат працівникам, сплату податків і закупівлю техніки" },
+                    { value: "5", text: "5. Запровадження державного земельного кадастру та моніторингу угод" }
+                ],
+                correctMap: { A: "3", B: "4", C: "1", D: "2" },
+                referenceAnswer: "А — 3 (виробництво); Б — 4 (розподіл); В — 1 (обмін); Г — 2 (споживання)."
+            },
+            {
+                id: 5,
+                level: "ІІ рівень • Середній (Встановлення відповідності)",
+                points: 1.5,
+                type: "matching",
+                prompt: "5. Встановіть відповідність між організаційними формами господарювання в АПК та їхніми ключовими особливостями:",
+                leftItems: [
+                    { id: "A", text: "А. ФОП (індивідуальне підприємництво)" },
+                    { id: "B", text: "Б. Фермерське господарство" },
+                    { id: "C", text: "В. Товариство з обмеженою відповідальністю (ТОВ)" },
+                    { id: "D", text: "Г. Сільськогосподарський кооператив" }
+                ],
+                rightOptions: [
+                    { value: "1", text: "1. Учасники відповідають лише в межах свого вкладу; найпоширеніша форма для середніх агропідприємств" },
+                    { value: "2", text: "2. Добровільне об'єднання фермерів для спільного збуту чи переробки продукції з метою економії на масштабі" },
+                    { value: "3", text: "3. Спрощена реєстрація та оподаткування, але підприємець відповідає за зобов'язаннями всім своїм майном" },
+                    { value: "4", text: "4. Спеціальна форма для АПК, може бути сімейним або із залученням найманих працівників, користується земельними пільгами" },
+                    { value: "5", text: "5. Великий агрохолдинг, акції якого вільно обертаються на фондовій біржі" }
+                ],
+                correctMap: { A: "3", B: "4", C: "1", D: "2" },
+                referenceAnswer: "А — 3 (ФОП); Б — 4 (фермерське господарство); В — 1 (ТОВ); Г — 2 (кооператив)."
+            },
+
+            // ІІІ РІВЕНЬ: Розгорнуті аналітичні відповіді (2 завдання по 1.5 бала = 3 бали)
+            {
+                id: 6,
+                level: "ІІІ рівень • Достатній (Розгорнута аналітична відповідь)",
+                points: 1.5,
+                type: "long_text",
+                minWords: 15,
+                prompt: "6. Порівняйте прямий та непрямий канали збуту продукції в системі управління продажами підприємства. Поясніть переваги та ризики кожного каналу для аграрного або сервісного підприємства та розкрийте роль CRM-систем у сучасній збутовій діяльності.",
+                placeholder: "Напишіть розгорнуте порівняння та аргументацію...",
+                referenceAnswer: "Прямий збут (власні магазини, інтернет-магазин, торгові агенти) забезпечує безпосередній контакт із кінцевим споживачем, максимальний контроль якості й вищу маржу, але вимагає значних інвестицій. Непрямий збут (через оптовиків, дилерів, торгові мережі) дозволяє швидко охопити великі ринки з мінімальними витратами на власну інфраструктуру, але знижує контроль і частку прибутку. CRM-системи автоматизують облік клієнтів, історію замовлень і підвищують ефективність менеджерів."
+            },
+            {
+                id: 7,
+                level: "ІІІ рівень • Достатній (Розгорнута аналітична відповідь)",
+                points: 1.5,
+                type: "long_text",
+                minWords: 15,
+                prompt: "7. Охарактеризуйте три форми власності на землю в Україні (приватну, державну, комунальну) відповідно до Земельного кодексу України. Наведіть по одному прикладу цільового використання земель кожної форми власності та вкажіть основні ризики управління ними.",
+                placeholder: "Напишіть розгорнуту відповідь за трьома формами власності...",
+                referenceAnswer: "1) Приватна власність — належить громадянам і юрособам України (розпайовані землі для фермерства, товарного виробництва; ризик — спекулятивний перепродаж, концентрація в агрохолдингах). 2) Державна власність — управляється органами держвлади (національні парки, заповідники, дослідні станції, військові землі; ризик — бюрократія та корупція). 3) Комунальна власність — належить територіальним громадам (громадські пасовища, парки, землі під школами й лікарнями, оренда для наповнення місцевого бюджету; ризик — обмеженість ресурсів громади)."
+            },
+
+            // IV РІВЕНЬ: Високий рівень — практичні та розрахункові задачі (2 завдання по 1.5 бала = 3 бали)
+            {
+                id: 8,
+                level: "IV рівень • Високий (Практичний розрахунок • Подорожній лист)",
+                points: 1.5,
+                type: "long_text",
+                minWords: 15,
+                prompt: "8. ПРАКТИЧНЕ ЗАВДАННЯ (Облік транспортної роботи та ПММ). За даними подорожнього листа вантажного автомобіля (форма № 68) зафіксовано: показання спідометра при виїзді з гаража — 148 320 км, при поверненні — 148 560 км. Залишок дизельного пального у баку при виїзді становив 42 л, протягом зміни водій заправив за талонами ще 30 л, а при поверненні в баку залишилося 45 л. Норма витрати пального для цього автомобіля становить 11,5 л на 100 км пробігу. Визначте: 1) загальний пробіг автомобіля за зміну; 2) фактичну витрату пального; 3) нормативну витрату пального на пройдений шлях; 4) чи є економія або перевитрата пального (в літрах).",
+                placeholder: "Запишіть формули, розрахунки за кожним пунктом та висновок...",
+                referenceAnswer: "1) Пробіг = 148 560 − 148 320 = 240 км. 2) Фактична витрата ПММ = Залишок при виїзді + Заправлено − Залишок при поверненні = 42 + 30 − 45 = 27 л. 3) Нормативна витрата = (240 / 100) × 11,5 = 27,6 л. 4) Порівняння: 27,6 − 27 = +0,6 л — досягнуто економію пального 0,6 літра порівняно з нормою."
+            },
+            {
+                id: 9,
+                level: "IV рівень • Високий (Практична задача • Продуктивність праці та Книга обліку)",
+                points: 1.5,
+                type: "long_text",
+                minWords: 15,
+                prompt: "9. ПРАКТИЧНА ЗАДАЧА (Продуктивність праці та фінансовий результат ФОП). Фізична особа-підприємець у сфері агросервісу за місяць виконала механізований обробіток ґрунту на площі 320 га силами 4 трактористів, кожен з яких відпрацював по 160 годин. За виконані роботи підприємцю надійшло на рахунок 288 000 грн. Документально підтверджені витрати за місяць склали: дизельне пальне та мастила — 98 000 грн, запчастини — 24 000 грн, оплата праці з нарахуваннями — 84 000 грн, оренда боксу — 12 000 грн. Обчисліть: 1) годинну продуктивність праці (га/год) та виробіток на одного працівника (га/ос.); 2) загальну суму витрат та фінансовий результат (чистий дохід) для запису у Книзі обліку доходів і витрат; 3) рентабельність активів (Ра), якщо середня вартість техніки становить 1 400 000 грн.",
+                placeholder: "Запишіть покрокові обчислення за трьома пунктами...",
+                referenceAnswer: "1) Загальні витрати часу = 4 × 160 = 640 люд.-год. Годинна продуктивність праці = 320 / 640 = 0,5 га/год; виробіток на 1 працівника = 320 / 4 = 80 га/ос. 2) Загальні витрати = 98 000 + 24 000 + 84 000 + 12 000 = 218 000 грн. Фінансовий результат (чистий дохід) = 288 000 − 218 000 = 70 000 грн. 3) Рентабельність активів (Ра) = (70 000 / 1 400 000) × 100% = 5%."
+            }
+        ];
+
+        // Стан роботи
+        const state = {
+            pib: "",
+            group: "",
+            active: false,
+            finished: false,
+            currentIdx: 0,
+            answers: [],
+            violations: [],
+            timeLeftSeconds: 45 * 60,
+            timerInterval: null,
+            startTime: null,
+            endTime: null,
+            lastViolationTime: 0
+        };
+
+        const screenIntro = document.getElementById('screen-intro');
+        const screenWork = document.getElementById('screen-work');
+        const screenResult = document.getElementById('screen-result');
+        const headerMonitor = document.getElementById('header-monitor');
+        const timerDisplay = document.getElementById('timer-display');
+        const headerViolationsCount = document.getElementById('header-violations-count');
+        const violationBadge = document.getElementById('violation-badge');
+        const monitorDot = document.getElementById('monitor-dot');
+
+        const violationModal = document.getElementById('violation-modal');
+        const modalReason = document.getElementById('modal-reason');
+        const modalCount = document.getElementById('modal-count');
+
+        document.getElementById('toggle-criteria-btn').addEventListener('click', () => {
+            document.getElementById('criteria-content').classList.toggle('hidden');
+        });
+
+        // Заборона вставки тексту (paste / drop)
+        function preventPasteAction(e) {
+            if (!state.active || state.finished) return;
+            e.preventDefault();
+            const warn = document.getElementById('task-warning');
+            if (warn) {
+                warn.textContent = "УВАГА! Вставка тексту (Ctrl+V / перетягування) заборонена правилами. Вводьте відповідь власноруч.";
+                warn.classList.remove('hidden');
+            }
+        }
+        document.addEventListener('paste', preventPasteAction, true);
+        document.addEventListener('drop', preventPasteAction, true);
+
+        // Заборона копіювання та контекстного меню
+        document.addEventListener('copy', (e) => {
+            if (state.active && !state.finished) e.preventDefault();
+        });
+        document.addEventListener('cut', (e) => {
+            if (state.active && !state.finished) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', (e) => {
+            if (state.active && !state.finished) e.preventDefault();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!state.active || state.finished) return;
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) {
+                e.preventDefault();
+            }
+            if (e.key === 'F12') e.preventDefault();
+        });
+
+        // Фіксація виходу зі сторінки / втрати фокусу вікна
+        function recordViolation(reason) {
+            if (!state.active || state.finished) return;
+            const now = Date.now();
+            if (now - state.lastViolationTime < 1200) return;
+            state.lastViolationTime = now;
+
+            const timeStr = new Date(now).toLocaleTimeString('uk-UA');
+            const taskNumber = state.currentIdx + 1;
+
+            state.violations.push({
+                num: state.violations.length + 1,
+                time: timeStr,
+                taskNum: taskNumber,
+                reason: reason
+            });
+
+            headerViolationsCount.textContent = state.violations.length;
+            headerViolationsCount.classList.add('text-rose-400');
+            violationBadge.classList.add('border-rose-500/60', 'bg-rose-950/50');
+            monitorDot.classList.remove('bg-emerald-400');
+            monitorDot.classList.add('bg-rose-500');
+
+            modalReason.textContent = `${reason} під час виконання завдання №${taskNumber} о ${timeStr}.`;
+            modalCount.textContent = state.violations.length;
+            violationModal.classList.remove('hidden');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && state.active && !state.finished) {
+                recordViolation("Перемикання на іншу вкладку або згортання браузера");
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            if (state.active && !state.finished) {
+                recordViolation("Вихід із активного вікна контрольної роботи або перехід в іншу програму");
+            }
+        });
+
+        document.getElementById('btn-close-modal').addEventListener('click', () => {
+            violationModal.classList.add('hidden');
+        });
+
+        // Старт роботи
+        document.getElementById('btn-start').addEventListener('click', () => {
+            const pibVal = document.getElementById('reg-pib').value.trim().replace(/\s+/g, ' ');
+            const groupVal = document.getElementById('reg-group').value.trim();
+            const agreeChecked = document.getElementById('reg-agree').checked;
+
+            const regError = document.getElementById('reg-error');
+            const agreeError = document.getElementById('agree-error');
+
+            const words = pibVal.split(' ');
+            const isPibOk = words.length >= 3 && words.every(w => w.length >= 2 && /^[А-Яа-яІіЇїЄєҐґ'’-]+$/.test(w));
+
+            if (!isPibOk || groupVal.length < 1) {
+                regError.classList.remove('hidden');
+                return;
+            } else {
+                regError.classList.add('hidden');
+            }
+
+            if (!agreeChecked) {
+                agreeError.classList.remove('hidden');
+                return;
+            } else {
+                agreeError.classList.add('hidden');
+            }
+
+            state.pib = pibVal;
+            state.group = groupVal;
+            state.active = true;
+            state.finished = false;
+            state.currentIdx = 0;
+            state.answers = [];
+            state.violations = [];
+            state.startTime = new Date();
+
+            document.getElementById('student-info-bar').textContent = `${state.pib} • Група: ${state.group}`;
+            document.getElementById('task-total').textContent = VARIANT_2_TASKS.length;
+            headerMonitor.classList.remove('hidden');
+            headerMonitor.classList.add('flex');
+
+            screenIntro.classList.add('hidden');
+            screenWork.classList.remove('hidden');
+
+            startTimer();
+            renderTask();
+        });
+
+        function startTimer() {
+            updateTimerUI();
+            state.timerInterval = setInterval(() => {
+                state.timeLeftSeconds--;
+                updateTimerUI();
+                if (state.timeLeftSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    finishWork(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const m = Math.floor(Math.max(0, state.timeLeftSeconds) / 60);
+            const s = Math.max(0, state.timeLeftSeconds) % 60;
+            timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (state.timeLeftSeconds <= 300) {
+                timerDisplay.classList.remove('text-white');
+                timerDisplay.classList.add('text-rose-400');
+            }
+        }
+
+        function renderTask() {
+            const task = VARIANT_2_TASKS[state.currentIdx];
+            const num = state.currentIdx + 1;
+            const warningEl = document.getElementById('task-warning');
+            warningEl.classList.add('hidden');
+
+            document.getElementById('task-num').textContent = num;
+            document.getElementById('progress-bar').style.width = `${(num / VARIANT_2_TASKS.length) * 100}%`;
+            document.getElementById('task-level-badge').textContent = task.level;
+            document.getElementById('task-points-badge').textContent = `Максимально: ${task.points} б.`;
+            document.getElementById('task-prompt').textContent = task.prompt;
+
+            const btnLabel = document.getElementById('btn-next-label');
+            btnLabel.textContent = num === VARIANT_2_TASKS.length
+                ? "Завершити роботу та сформувати протокол"
+                : "Зберегти та перейти до наступного завдання";
+
+            const inputArea = document.getElementById('task-input-area');
+            inputArea.innerHTML = '';
+
+            if (task.type === 'short_text') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'answer-short';
+                input.autocomplete = 'off';
+                input.placeholder = task.placeholder;
+                input.className = "w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500";
+                inputArea.appendChild(input);
+            } else if (task.type === 'matching') {
+                const grid = document.createElement('div');
+                grid.className = "space-y-3";
+
+                task.leftItems.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = "p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+
+                    const label = document.createElement('span');
+                    label.className = "text-sm font-semibold text-slate-200 sm:w-5/12";
+                    label.textContent = item.text;
+
+                    const select = document.createElement('select');
+                    select.dataset.leftId = item.id;
+                    select.className = "match-select sm:w-7/12 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500";
+
+                    const defaultOpt = document.createElement('option');
+                    defaultOpt.value = "";
+                    defaultOpt.textContent = "-- Оберіть відповідність --";
+                    select.appendChild(defaultOpt);
+
+                    task.rightOptions.forEach(opt => {
+                        const o = document.createElement('option');
+                        o.value = opt.value;
+                        o.textContent = opt.text;
+                        select.appendChild(o);
+                    });
+
+                    row.appendChild(label);
+                    row.appendChild(select);
+                    grid.appendChild(row);
+                });
+
+                inputArea.appendChild(grid);
+            } else if (task.type === 'long_text') {
+                const textarea = document.createElement('textarea');
+                textarea.id = 'answer-long';
+                textarea.rows = 6;
+                textarea.placeholder = task.placeholder;
+                textarea.className = "w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500";
+
+                const counter = document.createElement('div');
+                counter.className = "text-xs text-slate-400 mt-1.5 flex justify-between";
+                counter.innerHTML = `<span>Вводьте текст самостійно без копіювання</span><span id="word-counter">Слів: 0</span>`;
+
+                textarea.addEventListener('input', () => {
+                    const wc = textarea.value.trim().split(/\s+/).filter(Boolean).length;
+                    document.getElementById('word-counter').textContent = `Слів: ${wc}`;
+                });
+
+                inputArea.appendChild(textarea);
+                inputArea.appendChild(counter);
+            }
+        }
+
+        document.getElementById('btn-next-task').addEventListener('click', () => {
+            const task = VARIANT_2_TASKS[state.currentIdx];
+            const warningEl = document.getElementById('task-warning');
+
+            if (task.type === 'short_text') {
+                const val = document.getElementById('answer-short').value.trim();
+                if (val.length < 2) {
+                    warningEl.textContent = "Ви не можете перейти далі, поки не введете відповідь на поточне запитання!";
+                    warningEl.classList.remove('hidden');
+                    return;
+                }
+                const norm = val.toLowerCase();
+                const isMatch = task.keywords.some(kw => norm.includes(kw));
+                state.answers.push({
+                    task,
+                    userResponse: val,
+                    autoPoints: isMatch ? task.points : 0,
+                    isAutoGraded: true
+                });
+            } else if (task.type === 'matching') {
+                const selects = Array.from(document.querySelectorAll('.match-select'));
+                const hasEmpty = selects.some(s => !s.value);
+                if (hasEmpty) {
+                    warningEl.textContent = "Встановіть відповідність для всіх чотирьох пунктів перед переходом до наступного завдання!";
+                    warningEl.classList.remove('hidden');
+                    return;
+                }
+                let correctPairs = 0;
+                const pairsText = [];
+                selects.forEach(s => {
+                    const leftId = s.dataset.leftId;
+                    const chosenVal = s.value;
+                    if (task.correctMap[leftId] === chosenVal) correctPairs++;
+                    const leftLabel = task.leftItems.find(i => i.id === leftId).text;
+                    const rightLabel = task.rightOptions.find(o => o.value === chosenVal).text;
+                    pairsText.push(`${leftLabel} → ${rightLabel}`);
+                });
+                const earned = Number(((correctPairs / 4) * task.points).toFixed(2));
+                state.answers.push({
+                    task,
+                    userResponse: pairsText.join('\n'),
+                    autoPoints: earned,
+                    isAutoGraded: true
+                });
+            } else if (task.type === 'long_text') {
+                const val = document.getElementById('answer-long').value.trim();
+                const wordsCount = val.split(/\s+/).filter(Boolean).length;
+                if (wordsCount < 5) {
+                    warningEl.textContent = "Дайте повну розгорнуту відповідь або розв'язок задачі перед переходом далі!";
+                    warningEl.classList.remove('hidden');
+                    return;
+                }
+                state.answers.push({
+                    task,
+                    userResponse: val,
+                    autoPoints: null,
+                    isAutoGraded: false
+                });
+            }
+
+            if (state.currentIdx < VARIANT_2_TASKS.length - 1) {
+                state.currentIdx++;
+                renderTask();
+            } else {
+                finishWork(false);
+            }
+        });
+
+        function finishWork(isTimeout) {
+            if (state.finished) return;
+            state.active = false;
+            state.finished = true;
+            state.endTime = new Date();
+            clearInterval(state.timerInterval);
+            violationModal.classList.add('hidden');
+
+            const autoSum = state.answers
+                .filter(a => a.isAutoGraded)
+                .reduce((acc, item) => acc + item.autoPoints, 0);
+
+            const penalty = state.violations.length;
+            const prelimTotal = Math.max(0, Number((autoSum - penalty).toFixed(2)));
+
+            document.getElementById('res-student').textContent = `${state.pib} • Група: ${state.group}`;
+            const timeEndStr = state.endTime.toLocaleTimeString('uk-UA');
+            document.getElementById('res-meta').textContent =
+                `Дата: ${state.endTime.toLocaleDateString('uk-UA')} • Завершено о ${timeEndStr}${isTimeout ? ' (час вичерпано)' : ''}`;
+
+            document.getElementById('res-auto-score').textContent = `${autoSum.toFixed(2)} / 6 б.`;
+            document.getElementById('res-penalty').textContent = `-${penalty} б.`;
+            document.getElementById('res-prelim-score').textContent = `${prelimTotal} / 12`;
+
+            const violBadge = document.getElementById('res-viol-badge');
+            const violList = document.getElementById('res-viol-list');
+            violList.innerHTML = '';
+
+            if (state.violations.length === 0) {
+                violBadge.textContent = "Порушень не зафіксовано (0)";
+                violBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400";
+                violList.innerHTML = `<p class="text-emerald-400">Контрольна робота виконана без виходів зі сторінки та без порушень академічної доброчесності.</p>`;
+            } else {
+                violBadge.textContent = `Порушень: ${state.violations.length} (-${penalty} б.)`;
+                violBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400";
+                state.violations.forEach(v => {
+                    const div = document.createElement('div');
+                    div.className = "p-2 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex justify-between gap-2";
+                    div.innerHTML = `<span><strong>#${v.num}</strong> [Завдання №${v.taskNum}]: ${v.reason}</span><span class="font-mono text-rose-400">${v.time}</span>`;
+                    violList.appendChild(div);
+                });
+            }
+
+            const reviewList = document.getElementById('answers-review-list');
+            reviewList.innerHTML = '';
+
+            VARIANT_2_TASKS.forEach((task, idx) => {
+                const ansObj = state.answers[idx];
+                const userText = ansObj ? ansObj.userResponse : "(Не виконано через завершення часу)";
+                const scoreBadge = ansObj && ansObj.isAutoGraded
+                    ? `Автооцінка: ${ansObj.autoPoints} / ${task.points} б.`
+                    : `Оцінюється викладачем (до ${task.points} б.)`;
+
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs sm:text-sm";
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-between gap-2">
+                        <span class="font-bold text-indigo-300">${task.level}</span>
+                        <span class="font-semibold text-amber-300">${scoreBadge}</span>
+                    </div>
+                    <p class="text-slate-200 font-medium">${task.prompt}</p>
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 whitespace-pre-line">
+                        <strong class="text-white block mb-1">Відповідь студента:</strong>${userText}
+                    </div>
+                    <div class="p-3 rounded-lg bg-emerald-950/25 border border-emerald-500/30 text-emerald-200">
+                        <strong class="text-emerald-400 block mb-1">Еталонний ключ / орієнтир для перевірки:</strong>${task.referenceAnswer}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            screenWork.classList.add('hidden');
+            screenResult.classList.remove('hidden');
+        }
+
+        document.getElementById('btn-toggle-answers').addEventListener('click', () => {
+            document.getElementById('answers-review-list').classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-copy-protocol').addEventListener('click', () => {
+            const autoSum = state.answers.filter(a => a.isAutoGraded).reduce((acc, i) => acc + i.autoPoints, 0);
+            const penalty = state.violations.length;
+
+            let text = `ПРОТОКОЛ ДИРЕКТОРСЬКОЇ КОНТРОЛЬНОЇ РОБОТИ (ВАРІАНТ №2)\n`;
+            text += `Предмет: Основи галузевої економіки та підприємництва\n`;
+            text += `Студент(ка): ${state.pib}\n`;
+            text += `Група: ${state.group}\n`;
+            text += `Дата та час: ${state.endTime.toLocaleDateString('uk-UA')} ${state.endTime.toLocaleTimeString('uk-UA')}\n`;
+            text += `Бал за І–ІІ рівні (автоперевірка): ${autoSum.toFixed(2)} з 6.00 балів\n`;
+            text += `Порушення академічної доброчесності: ${penalty} (штраф -${penalty} б.)\n`;
+            text += `--------------------------------------------------\n`;
+
+            VARIANT_2_TASKS.forEach((task, idx) => {
+                const ans = state.answers[idx];
+                text += `\nЗавдання №${idx + 1} (${task.level}):\n`;
+                text += `Відповідь студента:\n${ans ? ans.userResponse : 'Не виконано'}\n`;
+            });
+
+            if (state.violations.length > 0) {
+                text += `\nЖУРНАЛ ПОРУШЕНЬ:\n`;
+                state.violations.forEach(v => {
+                    text += `- [${v.time}] Завдання №${v.taskNum}: ${v.reason}\n`;
+                });
+            }
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            const lbl = document.getElementById('copy-label');
+            lbl.textContent = "Протокол скопійовано! Можна вставляти у звіт / повідомлення викладачу";
+            setTimeout(() => {
+                lbl.textContent = "Скопіювати повний протокол роботи для здачі викладачу";
+            }, 3500);
+        });
+    </script>
+</body>
+</html>
